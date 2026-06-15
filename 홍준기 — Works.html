@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<!-- saved from url=(0055)file:///C:/Users/junki/Downloads/works_hongjunki_1.html -->
+<html lang="ko"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>홍준기 — Works</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Helvetica Neue', Arial, sans-serif; background: #fff; color: #111; }
+
+.tab-wrap {
+  display: flex;
+  justify-content: center;
+  padding: 32px 0 28px;
+}
+.tab-btn {
+  padding: 10px 28px;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  background: #fff;
+  border: 1px solid #ddd;
+  border-right: none;
+  cursor: pointer;
+  color: #555;
+  transition: all 0.15s;
+  white-space: nowrap;
+}
+.tab-btn:first-child { border-radius: 3px 0 0 3px; }
+.tab-btn:last-child  { border-radius: 0 3px 3px 0; border-right: 1px solid #ddd; }
+.tab-btn.active { background: #111; color: #fff; border-color: #111; }
+.tab-btn:hover:not(.active) { background: #f5f5f5; }
+
+.grid-wrap { max-width: 1200px; margin: 0 auto; padding: 0 24px 60px; }
+.video-grid { display: grid; grid-template-columns: minmax(0, 400px); gap: 12px; }
+
+.card { cursor: pointer; position: relative; background: #f2f2f2; }
+.card:hover .thumb img { transform: scale(1.04); }
+.card:hover .play { opacity: 1; }
+
+.thumb { position: relative; width: 100%; aspect-ratio: 16/9; overflow: hidden; background: #e0e0e0; }
+.thumb img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.3s ease; }
+
+.play { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; background: rgba(0,0,0,0.25); opacity: 0; transition: opacity 0.2s; }
+.play svg { width: 48px; height: 48px; fill: #fff; filter: drop-shadow(0 2px 6px rgba(0,0,0,.4)); }
+
+.card.empty { cursor: default; }
+.card.empty .thumb { display: flex; align-items: center; justify-content: center; min-height: 160px; }
+.card.empty .thumb::after { content: '+'; font-size: 28px; color: #bbb; }
+.card.empty:hover .play { opacity: 0; }
+</style>
+</head>
+<body>
+
+<div class="tab-wrap">
+  <button class="tab-btn" onclick="show(&#39;vlog&#39;,this)">Vlog</button>
+  <button class="tab-btn active" onclick="show(&#39;playlist&#39;,this)">Playlist</button>
+  <button class="tab-btn" onclick="show(&#39;made&#39;,this)">제작영상</button>
+</div>
+
+<div class="grid-wrap">
+
+  <div class="video-grid" id="tab-vlog" style="display: none;">
+    <div class="card" onclick="window.open(&#39;https://youtu.be/zgxJjLUTKHg&#39;,&#39;_blank&#39;)">
+      <div class="thumb">
+        <img src="./홍준기 — Works_files/maxresdefault.jpg" alt="">
+        <div class="play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"></path></svg></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="video-grid" id="tab-playlist" style="display: grid;">
+    <div class="card" onclick="window.open(&#39;https://youtu.be/JJgZlbGvv-4&#39;,&#39;_blank&#39;)">
+      <div class="thumb">
+        <img src="./홍준기 — Works_files/hqdefault.jpg" alt="">
+        <div class="play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"></path></svg></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="video-grid" id="tab-made" style="display: none;">
+    <div class="card">
+      <div class="thumb">
+        <iframe src="./홍준기 — Works_files/preview.html" width="100%" height="100%" style="position:absolute;inset:0;width:100%;height:100%;border:none;" allow="autoplay" allowfullscreen="">
+        </iframe>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+function show(id, btn) {
+  document.querySelectorAll('.video-grid').forEach(el => el.style.display = 'none');
+  document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+  document.getElementById('tab-' + id).style.display = 'grid';
+  btn.classList.add('active');
+}
+</script>
+
+
+</body></html>
